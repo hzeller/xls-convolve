@@ -27,7 +27,7 @@ type ConvolveNumber = float32::F32;
 pub fn convolve<WIDTH: u32, RB_BUF_SZ: u32, N: u32 = {WIDTH}>
     (samples: rb::RingBuffer<ConvolveNumber, WIDTH, RB_BUF_SZ>, coefficients: ConvolveNumber[WIDTH], offset: u32)
     -> ConvolveNumber {
-    assert!(offset + N <= WIDTH, "Sweep outside range");
+    assert!(offset + N <= WIDTH, "Sweep_outside_range");
     for (idx, acc): (u32, ConvolveNumber) in 0..N {
         float32::fma(coefficients[idx + offset], samples.ReadAt(idx + offset), acc)
     }(float32::zero(u1:0))
